@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRIYĀ Systems</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KRIYĀ Systems">
+<meta property="og:title" content="KRIYĀ Systems · Run like a tech company, even if you’re not">
+<meta property="og:description" content="Apps, automations and websites built in Bali on top of the tools your team already uses.">
+<meta property="og:url" content="https://kriya.systems/">
+<meta property="og:image" content="https://kriya.systems/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KRIYĀ Systems · Run like a tech company, even if you’re not">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kriya.systems/">
+
+<meta name="description" content="Nathasjja Takanashi builds apps, automations and websites in Bali on top of the tools teams already use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Cormorant+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one scrolling page; a glowing hero, a scroll-driven drum of gaps, live feature cards, a pinned stepper, a close. KRIYĀ Halo kit, Basalt first. */
+:root{
+  --ground:#15130F; --surface:#211F1A; --raise:#2A2722; --deep:#0E0D0A;
+  --text:#E6DCC3; --sub:#B3AA97; --faint:#8A8272; --line:rgba(230,220,195,.12);
+  --signal:#4FB8A0; --flag:#E2A63B; --on-signal:#15130F; --on-text:#15130F;
+  --paper:#F5EEE2; --paper-ink:#3A2A1E; --paper-sub:#7A6A5A;
+  --display:"Syne","Avenir Next",system-ui,sans-serif;
+  --voice:"Cormorant Garamond",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --ground:#E6DCC3; --surface:#DDD1B4; --raise:#D3C6A6; --deep:#EDE4CE;
+  --text:#15130F; --sub:#4F4839; --faint:#6E6553; --line:rgba(21,19,15,.14);
+  --signal:#1B6455; --flag:#7A4E0E; --on-signal:#E6DCC3; --on-text:#E6DCC3; color-scheme:light}}
+:root[data-theme="light"]{
+  --ground:#E6DCC3; --surface:#DDD1B4; --raise:#D3C6A6; --deep:#EDE4CE;
+  --text:#15130F; --sub:#4F4839; --faint:#6E6553; --line:rgba(21,19,15,.14);
+  --signal:#1B6455; --flag:#7A4E0E; --on-signal:#E6DCC3; --on-text:#E6DCC3; color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ground)}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.label{font-size:14px;font-weight:600;color:var(--signal)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s,background-color .2s,color .2s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--signal);color:var(--on-signal)}
+.btn.primary:hover{background:var(--text);color:var(--on-text)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn.ghost:hover{border-color:var(--text)}
+
+/* nav */
+.nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;width:min(780px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;background:color-mix(in oklab,var(--raise) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--sub)}
+.slab path{fill:var(--text)} .slab circle{fill:var(--signal)}
+.nav nav{display:flex;gap:22px;font-size:14px}
+.nav nav a{color:var(--sub);text-decoration:none}
+.nav nav a:hover{color:var(--text)}
+.nav .wa{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--signal);color:var(--on-signal);font-weight:600;font-size:14px;text-decoration:none}
+
+/* hero */
+.hero{position:relative;padding-block:150px 0;overflow:hidden;
+  background:radial-gradient(1100px 560px at 50% -12%,color-mix(in oklab,var(--signal) 34%,transparent),transparent 62%),radial-gradient(760px 420px at 50% -4%,color-mix(in oklab,var(--flag) 22%,transparent),transparent 70%),var(--ground)}
+.hero-head{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:color-mix(in oklab,var(--raise) 80%,transparent);border:1px solid var(--line);font-size:13px;text-decoration:none}
+.pill i{font-style:normal;padding:3px 9px;border-radius:999px;background:var(--flag);color:var(--ground);font-weight:600;font-size:12px}
+.hero h1{font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.04em;max-width:13ch}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--sub);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn.try{padding:0 18px 0 8px;border-color:var(--line);background:var(--deep);color:var(--text)}
+.btn.try:hover{border-color:var(--signal)}
+.try-tag{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:7px;background:color-mix(in oklab,var(--signal) 18%,transparent);color:var(--signal);font-family:var(--mono);font-weight:500;font-size:12px}
+.btn.try .arr{font-family:var(--mono);color:var(--signal);transition:transform .2s}
+.btn.try:hover .arr{transform:translateX(3px)}
+.cmd{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 8px 0 16px;border-radius:10px;background:var(--deep);border:1px solid var(--line);font-family:var(--mono);font-size:14px}
+.cmd span:first-child{color:var(--signal)}
+.cmd button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.tabs{display:inline-flex;gap:4px;padding:4px;margin:48px auto 0;border-radius:999px;background:color-mix(in oklab,var(--raise) 80%,transparent);border:1px solid var(--line);flex-wrap:wrap;justify-content:center}
+.tabs button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--sub);font-weight:600;font-size:14px;cursor:pointer;transition:background-color .25s,color .25s}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--ground)}
+.tabs-row{display:flex;justify-content:center}
+.stage{position:relative;margin-top:26px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,var(--raise),var(--surface));border:1px solid var(--line);border-bottom:0;overflow:hidden}
+.build[hidden]{display:none}
+.build{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:center;padding:56px 52px 48px}
+.build-text{display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;z-index:1}
+.build-text .when{font-family:var(--mono);font-size:13px;color:var(--flag)}
+.build-text h2{font-size:clamp(30px,3.2vw,44px)}
+.build-text p{color:var(--sub);max-width:30ch}
+.build-text .stack{font-family:var(--mono);font-size:13px}
+.build-text a{font-weight:600;color:var(--signal);margin-top:6px}
+.phones{display:flex;justify-content:center;gap:16px;min-width:0}
+.phones img{width:calc((100% - 32px) / 3);max-width:220px;min-width:0;aspect-ratio:520/1125;object-fit:cover;border-radius:26px;border:1px solid var(--line);opacity:0;transform:translateY(40px)}
+.build.on .phones img{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+.build.on .phones img:nth-child(2){animation-name:riseMid;animation-delay:.1s;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.build.on .phones img:nth-child(3){animation-delay:.2s}
+.build.on .build-text{animation:fade .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes riseMid{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:translateY(-28px)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* drum */
+.gaps{position:relative;height:340vh}
+.gaps-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-block:96px 48px}
+.gaps-head{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.gaps-head h2{font-size:clamp(34px,4.4vw,56px)}
+.gaps-head h2 span{color:var(--faint)}
+.drum{position:relative;flex:1;width:100%;perspective:1200px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);margin-block:12px}
+.drum::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,100%);height:280px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in oklab,var(--signal) 22%,transparent),transparent);pointer-events:none}
+.drum .rule{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.drum .row{position:absolute;left:0;right:0;top:50%;height:80px;margin-top:-40px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:600;font-size:clamp(24px,3.3vw,46px);letter-spacing:-.035em;color:var(--faint);will-change:transform}
+.drum .row.on{color:var(--signal)}
+.drum .count{position:absolute;left:max(16px,4vw);top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;color:var(--sub)}
+.drum .count b{color:var(--signal);font-weight:500}
+.drum .fix{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);width:190px;text-align:right;display:flex;flex-direction:column;gap:4px}
+.drum .fix span:last-child{font-family:var(--mono);font-size:12px;color:var(--flag)}
+.gaps-foot{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gaps-foot p{font-size:20px;color:var(--sub)}
+.btn.light{background:var(--text);color:var(--on-text)}
+
+/* builds */
+.machines{padding-block:120px}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-bottom:56px}
+.sec-head h2{font-size:clamp(34px,4.4vw,56px)}
+.sec-head p{color:var(--sub);max-width:46ch}
+.cards{display:grid;gap:24px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;background:var(--surface);border:1px solid var(--line);overflow:hidden;min-height:470px}
+.card.flip .vis{order:2}
+.vis{display:grid;place-items:center;padding:32px;background:radial-gradient(520px 360px at 30% 20%,color-mix(in oklab,var(--glow,var(--signal)) 30%,transparent),transparent 70%),var(--deep)}
+.card.flip .vis{background:radial-gradient(520px 360px at 70% 20%,color-mix(in oklab,var(--glow,var(--signal)) 28%,transparent),transparent 70%),var(--deep)}
+.txt{padding:56px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.txt h3{font-size:clamp(28px,2.8vw,38px);line-height:1.06}
+.txt p{color:var(--sub);max-width:40ch}
+.txt code{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:8px;background:var(--deep);font-family:var(--mono);font-size:13px}
+.win{width:min(440px,100%);border-radius:16px;background:#0E0D0A;color:#E6DCC3;border:1px solid rgba(230,220,195,.12);box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.win-bar{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(230,220,195,.08);font-family:var(--mono);font-size:12px;color:#8A8272}
+.win-body{padding:26px 24px;display:flex;flex-direction:column;gap:18px}
+.code{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-weight:500;font-size:clamp(36px,5vw,56px)}
+.code i{font-style:normal;color:#8A8272}
+.seg{padding:2px 14px;border-radius:6px}
+.s1{border:1px solid #E6DCC3} .s2{background:#4FB8A0;color:#15130F} .s3{background:#E6DCC3;color:#15130F}
+.live .seg{animation:segIn 5s ease-out infinite}
+.live .s2{animation-delay:.5s} .live .s3{animation-delay:1s}
+.path{font-family:var(--mono);font-size:13px;white-space:nowrap;overflow:hidden}
+.live .path{animation:typeIn 5s steps(40) infinite}
+.chips{display:flex;gap:8px;font-size:12px;color:#B3AA97}
+.chips span{padding:4px 10px;border-radius:999px;border:1px solid rgba(230,220,195,.14)}
+@keyframes segIn{0%,8%{opacity:0;transform:translateY(14px) scale(.9)}18%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes typeIn{0%,30%{clip-path:inset(0 100% 0 0)}60%,82%{clip-path:inset(0 0 0 0)}92%,100%{opacity:0}}
+.q-row{display:flex;justify-content:space-between;font-size:13px;color:#B3AA97}
+.q-row b{font-family:var(--mono);font-weight:500;color:#E6DCC3}
+.track{position:relative;height:4px;border-radius:2px;background:rgba(230,220,195,.14)}
+.track span{position:absolute;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#E2A63B;transition:left .6s cubic-bezier(.16,1,.3,1)}
+.mults{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mults span{height:38px;display:grid;place-items:center;border-radius:8px;font-family:var(--mono);font-size:13px;border:1px solid rgba(230,220,195,.14);color:#B3AA97;transition:all .4s}
+.mults span.on{border-color:#E2A63B;background:rgba(226,166,59,.16);color:#E6DCC3}
+.est{border-radius:10px;background:#1D1B17;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.est span{font-size:12px;color:#B3AA97}
+.est b{font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:-.02em;color:#E2A63B}
+.paper{width:min(440px,100%);border-radius:16px;background:#F5EEE2;color:#3A2A1E;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.paper .win-bar{color:#7A6A5A;border-bottom-color:rgba(58,42,30,.1)}
+.paper .win-body{padding:20px;gap:12px}
+.upd{border-radius:12px;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.upd small{font-size:12px;color:#7A6A5A}
+.upd b{font-size:15px;font-weight:600;line-height:1.35}
+.upd.old{opacity:.7} .upd.old b{font-weight:400;font-size:14px}
+.live .upd.new{animation:slideIn 6s ease-out infinite}
+@keyframes slideIn{0%,10%{opacity:0;transform:translateY(-18px)}22%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+.ringrow{display:flex;align-items:center;gap:16px;border-radius:12px;background:#fff;padding:14px}
+.ringrow svg{transform:rotate(-90deg);flex-shrink:0}
+.live .ring{animation:ring 6s linear infinite}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:302}}
+.ringrow b{display:block;font-size:16px}
+.ringrow small{font-size:13px;color:#7A6A5A}
+.total{font-family:var(--mono);font-weight:500;font-size:40px;letter-spacing:-.04em}
+.bar{display:grid;grid-template-columns:112px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:12px}
+.bar span:first-child{color:#B3AA97;white-space:nowrap}
+.bar .t{height:8px;border-radius:2px;background:rgba(230,220,195,.1);overflow:hidden}
+.bar .t i{display:block;height:100%;background:#E2A63B;transform-origin:left}
+.live .bar .t i{animation:grow 6s cubic-bezier(.16,1,.3,1) infinite}
+.bar span:last-child{font-family:var(--mono);text-align:right}
+@keyframes grow{0%,6%{transform:scaleX(0)}40%,86%{transform:scaleX(1)}96%,100%{transform:scaleX(1);opacity:.2}}
+
+/* stepper */
+.shift{position:relative;height:520vh}
+.shift-pin{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:center}
+.shift-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center;width:100%}
+.shift-left{display:flex;flex-direction:column;gap:28px}
+.shift-left h2{font-size:clamp(32px,3.4vw,46px)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps li{position:relative;padding-left:18px}
+.steps li::before,.steps li::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--line)}
+.steps li::after{background:var(--signal);transform:scaleY(0);transform-origin:top;transition:transform .45s}
+.steps li.done::after{transform:scaleY(1)}
+.steps button{display:block;width:100%;text-align:left;padding:8px 0;border:0;background:transparent;font-weight:600;font-size:17px;color:var(--faint);cursor:pointer}
+.steps li.done button{color:var(--text)}
+.steps p{font-size:14px;color:var(--sub);display:none;padding-bottom:8px}
+.steps li.on p{display:block;animation:fade .4s both}
+.frame-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.frame{position:relative;height:min(580px,64vh);border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.35);overflow:hidden}
+.panel{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;gap:14px;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.step-n{align-self:flex-end;padding:6px 12px;border-radius:999px;background:var(--raise);font-size:13px}
+.chat{padding:0;gap:0;background:var(--deep)}
+.chat-top{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.chat-top .av{width:36px;height:36px;border-radius:50%;background:var(--raise)}
+.chat-top small{display:block;font-size:12px;color:var(--faint)}
+.chat-top .unread{margin-left:auto;padding:2px 9px;border-radius:999px;background:var(--faint);color:var(--ground);font-size:12px;font-weight:600}
+.msgs{padding:20px 24px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.msgs span{max-width:62%;padding:10px 14px;border-radius:14px;background:var(--raise)}
+.msgs .me{align-self:flex-end;background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:var(--sub);padding:10px 8px 10px 0;border-bottom:1px solid var(--text)}
+.tbl td{padding:12px 8px 12px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}
+.tbl .r{text-align:right}
+.note{margin-top:auto;font-size:14px;color:var(--sub)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:100%}
+.role{border-radius:16px;background:var(--ground);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px}
+.role.key{border-color:var(--signal)}
+.role b{font-size:20px}
+.role span{font-size:13px;color:var(--sub);line-height:1.5}
+.role small{margin-top:auto;font-size:12px;color:var(--faint)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{border-radius:12px;background:var(--ground);padding:14px}
+.tile span{font-size:12px;color:var(--sub)}
+.tile b{display:block;font-family:var(--mono);font-weight:500;font-size:28px}
+.tile.late{background:color-mix(in oklab,var(--flag) 16%,transparent);border:1px solid var(--flag)}
+.tile.late span{color:var(--flag)}
+.care{border-radius:14px;background:var(--ground);overflow:hidden}
+.care div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.care div:last-child{border-bottom:0}
+.care .late{background:color-mix(in oklab,var(--flag) 12%,transparent)}
+.care small{display:block;font-size:12px;color:var(--sub)}
+.care em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:13px;color:var(--sub)}
+.care .late em{color:var(--flag)}
+.care button{min-height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--flag);color:var(--ground);font-weight:600}
+.real{flex-direction:row;justify-content:center;align-items:flex-start;gap:28px;padding-top:36px;background:radial-gradient(600px 400px at 50% 100%,color-mix(in oklab,var(--flag) 22%,transparent),transparent 70%),var(--surface)}
+.real img{width:230px;aspect-ratio:520/1125;object-fit:cover;border-radius:26px;border:1px solid var(--line)}
+.real img:last-child{margin-top:40px}
+
+/* close */
+.close{padding-block:140px 48px;background:radial-gradient(1000px 520px at 50% 115%,color-mix(in oklab,var(--signal) 30%,transparent),transparent 65%),radial-gradient(700px 360px at 50% 110%,color-mix(in oklab,var(--flag) 18%,transparent),transparent 70%),var(--ground)}
+.close-head{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.close-head h2{font-size:clamp(44px,6vw,76px);letter-spacing:-.04em}
+.close-head p{color:var(--sub);max-width:44ch;font-size:19px}
+.foot{margin-top:120px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;border-top:1px solid var(--line);padding-top:32px}
+.mark{display:flex;align-items:flex-end;gap:18px}
+.mark b{font-weight:800;font-size:clamp(72px,10vw,136px);line-height:.8;letter-spacing:-.02em}
+.mark svg{width:clamp(70px,9vw,132px);height:auto;margin-bottom:12px}
+.def{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.def span:first-child{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.def span:last-child{font-family:var(--voice);font-style:italic;font-weight:500;font-size:24px;line-height:1.25}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14px}
+.cols div{display:flex;flex-direction:column;gap:10px}
+.cols b{font-weight:600}
+.cols a,.cols span{color:var(--sub);text-decoration:none}
+.cols a:hover{color:var(--text)}
+.colo{margin-top:24px;font-size:13px;color:var(--faint)}
+.preview-tag{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;padding:6px 12px;border-radius:999px;background:var(--raise);border:1px solid var(--line);font-size:12px;color:var(--sub)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+@media (max-width:1240px) and (min-width:901px){
+  .phones img{width:calc((100% - 16px) / 2);max-width:230px}
+  .phones img:nth-child(3){display:none}
+}
+@media (max-width:900px){
+  .nav nav{display:none}
+  .build{grid-template-columns:minmax(0,1fr);padding:28px 20px 32px;gap:24px}
+  .build-text h2{font-size:32px}
+  .phones img{width:calc((100% - 16px) / 2);max-width:220px}
+  .phones img:nth-child(3){display:none}
+  .stage{height:auto}
+  .card,.card.flip{grid-template-columns:minmax(0,1fr)}
+  .card.flip .vis{order:0}
+  .txt{padding:32px 24px}
+  .shift-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .steps p{display:none!important}
+  .steps{flex-direction:row;flex-wrap:wrap;gap:4px 14px}
+  .steps button{font-size:14px;padding:4px 0}
+  .frame{height:min(460px,56vh)}
+  .roles,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles .role:last-child{display:none}
+  .real img{width:150px}
+  .drum .fix{left:16px;right:16px;top:auto;bottom:10%;transform:none;width:auto;text-align:center;z-index:2}
+  .drum .row{font-size:clamp(20px,5.4vw,30px)}
+  .drum .count{top:16px;transform:none;left:50%;translate:-50% 0}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .hero{padding-top:120px}
+  .cmd{display:none}
+  .bar{grid-template-columns:84px minmax(0,1fr) 80px}
+  .tbl th:nth-child(2),.tbl td:nth-child(2){display:none}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+[hidden]{display:none!important}
+/* faq */
+.faq-sec{padding-block:120px 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.faq-grid h2{font-size:clamp(34px,4.4vw,56px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:clamp(18px,1.6vw,21px)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-weight:400;font-size:22px;color:var(--signal);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--sub);max-width:60ch}
+.txt a.more{font-weight:600;color:var(--signal);margin-top:4px}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<script src="consent.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <svg class="slab" width="36" height="12" viewBox="0 0 120 40" aria-hidden="true"><path d="M12 8 H48 V32 H12 A12 12 0 0 1 12 8 Z"/><path d="M64 8 H108 A12 12 0 0 1 108 32 H64 Z"/><circle cx="56" cy="20" r="3.4"/></svg>
+    <b>KRIYĀ</b><span>Systems</span>
+  </a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="concepts/">Concepts</a><a href="#gaps">Gaps</a><a href="#machines">Under the hood</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="wa" href="https://wa.me/6281339021014?text=Hi%20Nathasjja%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20system%20for%20my%20team." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <a class="pill" href="pawinbali/"><i>New</i>PawinBali, a pet care app for two cities</a>
+      <h1>Run like a tech company, even if you’re not</h1>
+      <p class="lead">Apps, automations and websites built on what you already own.</p>
+      <div class="cta">
+        <a class="btn try" href="concepts/"><span class="try-tag">Try it</span>See it with your name on it<span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="https://wa.me/6281339021014?text=Hi%20Nathasjja%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20system%20for%20my%20team." target="_blank" rel="noopener">Ready to work better?</a>
+      </div>
+    </div>
+    <div class="tabs-row" id="work"><div class="tabs" role="tablist" aria-label="Choose a build">
+      <button type="button" role="tab" data-b="axiom" aria-selected="false">Axiom</button>
+      <button type="button" role="tab" data-b="kriya" aria-selected="false">KRIYĀ</button>
+      <button type="button" role="tab" data-b="ludwig" aria-selected="false">Ludwig</button>
+      <button type="button" role="tab" data-b="pawin" aria-selected="true">PawinBali</button>
+    </div></div>
+    <div class="stage">
+      <div class="build" data-b="axiom" hidden>
+        <div class="build-text"><span class="when">Since Oct 2026</span><h2>Axiom Task Manager</h2><p>A weekly meeting log turned into an app the site team actually opens.</p><span class="stack">Google Sheets, Apps Script, Gemini</span><a href="axiom/">Read the case study</a></div>
+        <div class="phones"><img src="img/055efa9a93c0.webp" alt="Axiom Tasks screen"><img src="img/f6fa353b5e2f.webp" alt="Axiom From chat screen"><img src="img/5ecc06f7661c.webp" alt="Axiom Protocol screen"></div>
+      </div>
+      <div class="build" data-b="kriya" hidden>
+        <div class="build-text"><span class="when">Aug to Nov 2026</span><h2>KRIYĀ Studio App</h2><p>The whole tattoo studio runs on the sheet it already had.</p><span class="stack">Google Sheets, Apps Script, Drive</span><a href="kriya/">Read the case study</a></div>
+        <div class="phones"><img src="img/52e9a268b11a.webp" alt="KRIYĀ Today screen"><img src="img/7f1bad25c661.webp" alt="KRIYĀ Quote screen"><img src="img/d3b0121a7bff.webp" alt="KRIYĀ Rough price screen"></div>
+      </div>
+      <div class="build" data-b="ludwig" hidden>
+        <div class="build-text"><span class="when">Nov 2026</span><h2>Ludwig</h2><p>A language app where the teacher’s lessons become the student’s homework.</p><span class="stack">Vite, Supabase, Netlify</span><a href="ludwig/">Read the case study</a></div>
+        <div class="phones"><img src="img/e5a8a95d882a.webp" alt="Ludwig Match Rush screen"><img src="img/4662dfbfae45.webp" alt="Ludwig Today screen"><img src="img/a40457524c6f.webp" alt="Ludwig Reading screen"></div>
+      </div>
+      <div class="build on" data-b="pawin">
+        <div class="build-text"><span class="when">Nov 2026</span><h2>PawinBali</h2><p>A WhatsApp group for every booking, replaced by one private page per client.</p><span class="stack">Supabase, Apps Script, Drive, Netlify</span><a href="pawinbali/">Read the case study</a></div>
+        <div class="phones"><img src="img/42f0de000be3.webp" alt="PawinBali Book screen"><img src="img/61cb2686f20d.webp" alt="PawinBali pet page"><img src="img/8412c190bbd4.webp" alt="PawinBali Today screen for admins"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gaps" id="gaps" aria-label="Ten gaps I’ve sealed">
+  <div class="gaps-pin wrap">
+    <div class="gaps-head">
+      <span class="label">The gaps</span>
+      <h2>Ten gaps I’ve sealed.<br><span>Your team has at least one.</span></h2>
+    </div>
+    <div class="drum" id="drum">
+      <div class="rule" style="top:calc(50% - 42px)"></div><div class="rule" style="top:calc(50% + 42px)"></div>
+      <div class="count"><b id="g-n">1</b> of 10</div>
+      <div class="fix"><span id="g-fix">One record, linked to every stage</span><span id="g-build">Axiom</span></div>
+    </div>
+    <div class="gaps-foot">
+      <p>Recognise one? That’s where we start.</p>
+      <a class="btn light" href="https://wa.me/6281339021014?text=Hi%20Nathasjja%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20system%20for%20my%20team." target="_blank" rel="noopener">Tell me which one</a>
+    </div>
+  </div>
+</section>
+
+<section class="machines" id="machines">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Under the hood</span>
+      <h2>The small machines inside each build</h2>
+      <p>Every build runs on the accounts you already have. These are the parts that do the boring work, running live.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="vis" style="--glow:#4FB8A0"><div class="win" data-live>
+          <div class="win-bar"><span>nextCode_()</span><span>new stage</span></div>
+          <div class="win-body">
+            <div class="code" aria-label="Task number 2.14.1"><span class="seg s1">2</span><i>.</i><span class="seg s2">14</span><i>.</i><span class="seg s3">1</span></div>
+            <div class="path">Сесех / 2. Отделочные работы / 2.14 / 2.14.1 Подрядчик</div>
+            <div class="chips"><span>Folder created</span><span>EN ⇄ RU</span></div>
+          </div>
+        </div></div>
+        <div class="txt"><span class="label">Axiom</span><h3>Numbers itself the way the team already talks</h3><p>A new stage gets the next free number before anything saves, its Drive folder appears with the contractor and client sides inside, and every task under it numbers itself.</p><code>Google Sheets + Apps Script</code><a class="more" href="axiom/">Read the Axiom case study</a></div>
+      </article>
+      <article class="card flip">
+        <div class="vis" style="--glow:#E2A63B"><div class="win" data-live>
+          <div class="win-bar"><span>Quote</span><span id="q-tag">Minimal line</span></div>
+          <div class="win-body">
+            <div class="q-row"><span>Size</span><b id="q-size">9 cm</b></div>
+            <div class="track"><span id="q-knob" style="left:22%"></span></div>
+            <div class="mults" id="q-mults"><span class="on">×1</span><span>×1.5</span><span>×2</span><span>×2.5</span></div>
+            <div class="q-row"><span>Tricky placement</span><span id="q-spot" style="color:#E6DCC3">No</span></div>
+            <div class="est"><span>Estimate</span><b id="q-price">Rp1.000.000 to 2.000.000</b><span id="q-hours">1 to 2 h in the chair</span></div>
+          </div>
+        </div></div>
+        <div class="txt"><span class="label" style="color:var(--flag)">KRIYĀ</span><h3>Size and detail in, a fair price range out</h3><p>Nine centimetres of line work is an hour. Detail multiplies it, a tricky spot adds a quarter, and the studio’s hourly rate does the rest. Offers below the low end go to the owner.</p><code>Rp1.000.000 an hour, 1-hour minimum</code><a class="more" href="kriya/">Read the KRIYĀ case study</a></div>
+      </article>
+      <article class="card">
+        <div class="vis" style="--glow:#E2A63B"><div class="paper" data-live>
+          <div class="win-bar"><span>/p/mochi</span><span>private link</span></div>
+          <div class="win-body">
+            <div class="upd new"><small>Ayu, today 14:31. Fed, water, walk</small><b>Long walk on the beach path, now asleep in her bed by the window.</b></div>
+            <div class="upd old"><small>Ayu, today 10:19</small><b>Breakfast at 7:00 as asked, she licked the bowl clean.</b></div>
+            <div class="ringrow"><svg width="72" height="72" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="none" stroke="#EADFCC" stroke-width="9"/><circle class="ring" cx="55" cy="55" r="48" fill="none" stroke="#E2A63B" stroke-width="9" stroke-linecap="round" stroke-dasharray="302"/></svg><div><b>Next photo in <span id="cd">5h 58m 00s</span></b><small>A photo update at least every 6 hours</small></div></div>
+          </div>
+        </div></div>
+        <div class="txt"><span class="label" style="color:var(--flag)">PawinBali</span><h3>The sitter’s photo lands on the owner’s page the moment it’s posted</h3><p>A ring counts down to the next photo, six hours at most. Ten minutes late, the row turns orange on the admin’s Today page and one tap reminds the sitter.</p><code>Supabase + Apps Script + Drive</code><a class="more" href="pawinbali/">Read the PawinBali case study</a></div>
+      </article>
+      <article class="card flip">
+        <div class="vis"><div class="win" data-live>
+          <div class="win-bar"><span>Ledger</span><span>untracked spend</span></div>
+          <div class="win-body" style="gap:12px">
+            <b class="total" id="pc-total">Rp1.043.000</b>
+            <div class="bar"><span>31 Aug to 4 Sep</span><span class="t"><i style="width:53%"></i></span><span>Rp169.000</span></div>
+            <div class="bar"><span>8 to 11 Sep</span><span class="t"><i style="width:62%;animation-delay:.12s"></i></span><span>Rp200.500</span></div>
+            <div class="bar"><span>16 to 18 Sep</span><span class="t"><i style="width:49%;animation-delay:.24s"></i></span><span>Rp156.500</span></div>
+            <div class="bar"><span>22 to 25 Sep</span><span class="t"><i style="width:61%;animation-delay:.36s"></i></span><span>Rp195.500</span></div>
+            <div class="bar"><span>1 to 9 Oct</span><span class="t"><i style="width:100%;animation-delay:.48s"></i></span><span>Rp321.500</span></div>
+          </div>
+        </div></div>
+        <div class="txt"><span class="label">Petty Cash</span><h3>Ten weeks of receipts, found and reconciled</h3><p>Thirty-nine ride and delivery receipts that never reached the ledger, each filed into its month folder and linked to a dated row, then re-checked against the chat’s own index.</p><code>31 Aug to 9 Oct 2026</code><a class="more" href="pettycash/">Read the petty cash case study</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shift" id="shift" aria-label="From a group chat to a system">
+  <div class="shift-pin wrap">
+    <div class="shift-grid">
+      <div class="shift-left">
+        <div style="display:flex;flex-direction:column;gap:12px"><span class="label">Before and after</span><h2>From a group chat to a system</h2></div>
+        <ol class="steps" id="steps">
+          <li class="on done"><button type="button" data-s="0">The group chat</button><p>A chat per booking. Totals by hand, payments by screenshot, photos whenever.</p></li>
+          <li><button type="button" data-s="1">One record</button><p>Every booking, client and pet typed once and kept in one database.</p></li>
+          <li><button type="button" data-s="2">A view per role</button><p>Clients, admins and sitters each see only what is theirs.</p></li>
+          <li><button type="button" data-s="3">Work that chases itself</button><p>Late photos turn orange, payments wait in line, the calendar fills itself.</p></li>
+          <li><button type="button" data-s="4">The last 10%</button><p>Real screens on real phones, in both cities, on free plans.</p></li>
+        </ol>
+      </div>
+      <div class="frame-col">
+        <div class="frame">
+          <div class="panel chat on">
+            <div class="chat-top"><span class="av"></span><div><b>Mochi, 13 to 15 Nov</b><small>group, 6 people</small></div><span class="unread">47 unread</span></div>
+            <div class="msgs"><span>Hi! Can someone take Mochi Friday to Sunday?</span><span class="me">Sure, how many nights? I’ll work out the total</span><span>transfer.jpg</span><span>Did you get the payment?</span><span class="me">Who’s going on Saturday??</span><span>Any photos? Did she eat?</span></div>
+          </div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20px">Bookings</b><span class="mono" style="font-size:12px;color:var(--faint)">one record per client</span></div>
+            <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Client</th><th>Pet</th><th>Dates</th><th>Sitter</th><th class="r">Total</th></tr></thead><tbody>
+              <tr><td>Nadia T.</td><td>Biscuit</td><td>13 to 15 Nov</td><td>Komang W.</td><td class="r">Rp600.000</td></tr>
+              <tr><td>Emma K.</td><td>Bento</td><td>15 Nov</td><td>Dewi S.</td><td class="r">Rp170.000</td></tr>
+            </tbody></table></div>
+            <p class="note">Typed once. The calendar, the admin sheet and the pet pages all read from it.</p>
+          </div>
+          <div class="panel"><div class="roles">
+            <div class="role"><span style="color:var(--flag);font-weight:600">Client</span><b>A private pet page</b><span>Their own link, the same every stay. Photos, past stays, a review.</span><small>Never sees other clients</small></div>
+            <div class="role key"><span style="color:var(--signal);font-weight:600">Admin</span><b>Today, both cities</b><span>Payments to check, stays in progress, late photos, prices and logins.</span><small>Phone number and a 6-digit code</small></div>
+            <div class="role"><span style="font-weight:600;color:var(--text)">Sitter</span><b>My day</b><span>Only their own visits, with the address, times and notes.</span><small>Never sees payments</small></div>
+          </div></div>
+          <div class="panel">
+            <div class="tiles"><div class="tile"><span>Stays in progress</span><b>4</b></div><div class="tile"><span>Updates due in 2h</span><b>2</b></div><div class="tile late"><span>Updates late</span><b>1</b></div><div class="tile"><span>Payments to check</span><b>2</b></div></div>
+            <div class="care">
+              <div class="late"><span><b>Luna</b><small>Sleepover, Canggu, last photo 12:13</small></span><em>27 min late</em><button type="button">Remind</button></div>
+              <div><span><b>Rex</b><small>Pop In, Pererenan</small></span><em>in 20 min</em></div>
+              <div><span><b>Mochi</b><small>Sleepover, Villa Kayu, last photo 14:32</small></span><em>in 1h 52m</em></div>
+            </div>
+            <p class="note">Ten minutes past due, the row turns orange. One tap reminds the sitter.</p>
+          </div>
+          <div class="panel real"><img src="img/61cb2686f20d.webp" alt="PawinBali pet page for Mochi with the latest photo"><img src="img/8412c190bbd4.webp" alt="PawinBali Today page for admins across both cities"></div>
+        </div>
+        <span class="step-n">Step <span id="s-n">1</span> of 5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="wrap faq-grid">
+    <div style="display:flex;flex-direction:column;gap:12px"><span class="label">FAQ</span><h2>What people ask first</h2></div>
+    <div class="faq">
+      <details><summary>How much does it cost?</summary><p>It depends on the gap. If a build would cost more than the hours it gives back, I’ll tell you not to do it. You get a price after the first conversation.</p></details>
+      <details><summary>Do we have to switch software?</summary><p>No. Whatever your team runs on today, a spreadsheet, a group chat, an old CRM or a paper logbook, that’s what I build on. Nothing gets ripped out.</p></details>
+      <details><summary>How fast is fast?</summary><p>Ludwig went from a first question to a working teaching platform in a day. Bigger systems, like Axiom’s migration from a weekly meeting log, take a few weeks of real use and feedback.</p></details>
+      <details><summary>My team speaks three languages. Problem?</summary><p>Not for the app. It works in any language your team speaks, and translations never overwrite what a person wrote.</p></details>
+      <details><summary>Who owns it when you’re done?</summary><p>You. It lives in your Google account or your own Supabase project, not mine, with a guide your team can follow.</p></details>
+      <details><summary>When isn’t this a fit?</summary><p>When you want a forty-page strategy deck and nothing that runs on Monday.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="contact">
+  <div class="wrap">
+    <div class="close-head">
+      <h2>Tell me what you need</h2>
+      <p>Send a few lines on how your team works today and where things get lost. I’ll reply with what I’d build and roughly what it would take.</p>
+      <div class="cta"><a class="btn primary" href="https://wa.me/6281339021014?text=Hi%20Nathasjja%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20system%20for%20my%20team." target="_blank" rel="noopener">Message me on WhatsApp</a><a class="btn ghost mono" style="font-size:14px" href="mailto:nathasjja@hotmail.com">nathasjja@hotmail.com</a></div>
+    </div>
+    <div class="foot">
+      <div>
+        <div class="mark"><svg class="slab" viewBox="0 0 120 40" aria-hidden="true"><path d="M12 8 H48 V32 H12 A12 12 0 0 1 12 8 Z"/><path d="M64 8 H108 A12 12 0 0 1 108 32 H64 Z"/><circle cx="56" cy="20" r="3.4"/></svg><b>KRIYĀ</b></div>
+        <div class="def"><span>kri·yā /ˈkri.jaː/ n.</span><span>action; the work itself, shaped around the people who do it.</span></div>
+      </div>
+      <div class="cols">
+        <div><b>Work</b><a href="concepts/">Concepts</a><a href="axiom/">Axiom</a><a href="kriya/">KRIYĀ Studio App</a><a href="ludwig/">Ludwig</a><a href="pawinbali/">PawinBali</a><a href="pettycash/">Petty cash</a></div>
+        <div><b>Studio</b><a href="#gaps">Gaps</a><a href="#shift">How it changes</a><a href="#faq">FAQ</a><a href="https://www.linkedin.com/in/nathasjja/" target="_blank" rel="noopener">LinkedIn</a><a href="#" data-cookie-settings>Cookie settings</a></div>
+        <div><b>Where</b><span>Bali, GMT+8</span><span>Works US and AU hours</span></div>
+      </div>
+    </div>
+    <p class="colo">KRIYĀ Systems, Nathasjja Takanashi, 2026.</p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+  /* hero tabs */
+  var tabs=document.querySelectorAll('.tabs button'),builds=document.querySelectorAll('.build');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    var b=t.getAttribute('data-b');
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+    builds.forEach(function(x){var on=x.getAttribute('data-b')===b;x.hidden=!on;x.classList.toggle('on',on)});
+  })});
+  var cp=document.getElementById('copy');
+  if(cp)cp.addEventListener('click',function(){
+    var txt='https://wa.me/6281339021014';
+    try{navigator.clipboard.writeText(txt).then(function(){cp.setAttribute('aria-label','Copied')},function(){sel()})}catch(e){sel()}
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('wa-link'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  });
+
+  /* drum: scroll position rolls the list */
+  var G=[
+    ['Action items buried in a meeting log','One record, linked to every stage','Axiom'],
+    ['Receipts lost in the group chat','39 found, Rp1.043.000 reconciled','Petty Cash'],
+    ['Twelve fields typed per booking','Five choices, the rest worked out','KRIYĀ'],
+    ['Prices worked out in DMs','A quote calculator and a private link','KRIYĀ'],
+    ['A group chat for every booking','One private page per client','PawinBali'],
+    ['Two languages, one site team','Every task in English and Russian','Axiom'],
+    ['“Who’s on it?” every Monday','Status worked out from the dates','Axiom'],
+    ['Payments checked from memory','The screenshot beside the amount','PawinBali'],
+    ['Lessons that never reach practice','Tonight’s deck holds today’s words','Ludwig'],
+    ['Photos that arrive whenever','One every six hours, or the row turns orange','PawinBali']
+  ];
+  var drum=document.getElementById('drum'),rows=[];
+  G.forEach(function(g){var d=document.createElement('div');d.className='row';d.textContent=g[0];drum.appendChild(d);rows.push(d)});
+  var gapsSec=document.getElementById('gaps'),gN=document.getElementById('g-n'),gFix=document.getElementById('g-fix'),gB=document.getElementById('g-build');
+  var lastI=-1;
+  function drawDrum(pos){
+    var narrow=innerWidth<900,step=narrow?48:70;
+    rows.forEach(function(r,k){
+      var off=k-pos,a=Math.abs(off);
+      var y=off*step-Math.sign(off)*Math.min(a,4)*a*(narrow?3:4);
+      var sc=Math.max(.55,1-a*.12);
+      r.style.transform='translateY('+y+'px) rotateX('+(-off*16)+'deg) scale('+sc+')';
+      r.style.opacity=a>4.2?0:(a<.5?1:Math.max(.1,.6-a*.11));
+      r.classList.toggle('on',a<.5);
+    });
+    var i=Math.max(0,Math.min(G.length-1,Math.round(pos)));
+    if(i!==lastI){lastI=i;gN.textContent=i+1;gFix.textContent=G[i][1];gB.textContent=G[i][2]}
+  }
+
+  /* stepper: scroll position picks the step */
+  var shiftSec=document.getElementById('shift'),lis=document.querySelectorAll('#steps li'),panels=document.querySelectorAll('.panel'),sN=document.getElementById('s-n'),lastS=-1;
+  function setStep(s){
+    if(s===lastS)return;lastS=s;
+    lis.forEach(function(li,k){li.classList.toggle('on',k===s);li.classList.toggle('done',k<=s)});
+    panels.forEach(function(p,k){p.classList.toggle('on',k===s)});
+    sN.textContent=s+1;
+  }
+  document.querySelectorAll('#steps button').forEach(function(b){b.addEventListener('click',function(){
+    var s=+b.getAttribute('data-s'),top=shiftSec.offsetTop,span=shiftSec.offsetHeight-innerHeight;
+    scrollTo({top:top+span*((s+.5)/5),behavior:reduce?'auto':'smooth'});
+  })});
+
+  function prog(sec){var r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/span))}
+  var ticking=false;
+  function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+    drawDrum(prog(gapsSec)*(G.length-1));
+    setStep(Math.min(4,Math.floor(prog(shiftSec)*5)));
+  })}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+  drawDrum(0);setStep(0);onScroll();
+
+  /* live cards: run their loops only while on screen */
+  var lives=document.querySelectorAll('[data-live]');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting)})},{threshold:.3});
+    lives.forEach(function(l){io.observe(l)});
+  }
+  if(!reduce){
+    var Q=[['9 cm','22%',0,'No','Rp1.000.000 to 2.000.000','1 to 2 h in the chair','Minimal line'],
+           ['18 cm','58%',1,'No','Rp3.000.000 to 4.000.000','3 to 4 h in the chair','Shaded'],
+           ['14 cm','42%',2,'Yes, +25%','Rp3.500.000 to 4.500.000','3.5 to 4.5 h in the chair','Detailed, ribs']],qi=0;
+    var m=document.querySelectorAll('#q-mults span');
+    setInterval(function(){qi=(qi+1)%3;var q=Q[qi];
+      document.getElementById('q-size').textContent=q[0];document.getElementById('q-knob').style.left=q[1];
+      m.forEach(function(s,k){s.classList.toggle('on',k===q[2])});
+      document.getElementById('q-spot').textContent=q[3];document.getElementById('q-price').textContent=q[4];
+      document.getElementById('q-hours').textContent=q[5];document.getElementById('q-tag').textContent=q[6];
+    },2400);
+    var t=0,cd=document.getElementById('cd');
+    setInterval(function(){t++;var left=5*3600+58*60-(t%3600),h=Math.floor(left/3600),mi=Math.floor(left%3600/60),s=left%60;
+      cd.textContent=h+'h '+(mi<10?'0':'')+mi+'m '+(s<10?'0':'')+s+'s'},1000);
+    var n=0,tot=document.getElementById('pc-total');
+    setInterval(function(){n=n>70?0:n+1;var f=Math.min(1,n/50),e=1-Math.pow(1-f,3),v=Math.round(1043000*e/500)*500;
+      tot.textContent='Rp'+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},60);
+  }
+})();
+</script>
+</body>
+</html>
