@@ -36,3 +36,7 @@ These still come from the internet, the same way the live site loads them:
 
 - The original source files and history. The live site's repository isn't public, so this copy is the published output.
 - The password-locked proposal tool at proposal.kriya.systems, which is a separate site.
+
+## Shared copy
+
+This copy is published with GitHub Pages at https://jdalcinai.github.io/kriya-systems-nathassja/ so it can be shared. Every page has a `noindex` tag, so search engines leave it out, and a `canonical` link that points to the real site at kriya.systems. `.nojekyll` makes GitHub serve the files exactly as they are.
